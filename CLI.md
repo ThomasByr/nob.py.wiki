@@ -4,7 +4,9 @@
 2. [Using groups](#using-groups)
    1. [Defining a group](#defining-a-group)
    2. [Supplying commands](#supplying-commands)
-   3. [Setting a default sub-command for a group](#setting-a-default-sub-command-for-a-group)
+   3. [Command aliases](#command-aliases)
+   4. [Setting a default sub-command for a group](#setting-a-default-sub-command-for-a-group)
+   5. [Creating a group inside of a group](#creating-a-group-inside-of-a-group)
 3. [Types](#types)
    1. [Collections](#collections)
    2. [Ranges](#ranges)
@@ -73,7 +75,7 @@ This is useful for CLIs like `uv run <file.py> <command>`. Simply define a main 
 
 ```py
 @cli.grp()
-def main(): ...
+def main(): ...  # actual implementation of a group! nothing goes in here
 ```
 
 ### Supplying commands
@@ -114,6 +116,21 @@ uv run <file.py> -v test -l
 
 will log "Debug" with severity `logging.INFO`.
 
+### Command aliases
+
+Groups are aliased in Nob. Meaning by default, all commands within a group are matched as long as 1) the first letters match and 2) there is no ambiguity.
+
+For example `h`, `he`, `hel` and `hell` will all match command `hello`. If we were to define a `hi` command, then `h` would raise an error.
+
+You can define your own aliases by creating a file `./assets/cfg/default.yml` like so:
+
+```yml
+aliases:
+    greet: hello
+```
+
+or any other places and provide it at runtime with `uv run <file.py> -c <your-file.yml> greet`. The YAML file is automatically loaded if it exists in the default location.
+
 ### Setting a default sub-command for a group
 
 You might not want to always type the default command for your CLI. We provide a way of supplying a default sub-command as well a feeding the arguments.
@@ -138,6 +155,23 @@ So that `uv run <file.py>` calls `hello --name Eric` instead of printing help.
 
 > [!Note]
 > `uv run <file.py> --name Eric` won't work and will fail with `No such command '--name'.`.
+
+### Creating a group inside of a group
+
+Sometimes it makes sense to nest groups to regroup the application logic (from the users perspective). The `cli.grp` decorator accepts a `grp=` parameter to point to a parent group.
+
+```py
+@cli.grp(main)
+def server(): ...
+
+@cli.cmd(server)
+def start():
+    pass
+
+@cli.cmd(server)
+def stop():
+    pass
+```
 
 ## Types
 
