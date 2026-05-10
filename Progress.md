@@ -15,17 +15,17 @@ from nob.progress import progress, track
 Wrap around an `Iterator`
 
 ```py
-for _ in track(range(100), total=100):
+for _ in track(range(100)):
     sleep(0.01)
 ```
 
 ## Create a progress bar
 
-Get more control. Do not forget to enter the progress scope and to advance it.
+Get more control - don't only track iterators. Do not forget to create the task, enter the progress scope and to advance it.
 
 ```py
 bar = progress()
-task = bar.add_task("Working...")
+task = bar.add_task("Working...", total=100)
 with bar:
     for _ in range(100):
         sleep(0.01)
