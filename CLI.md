@@ -1,0 +1,203 @@
+# Click-powered CLI
+
+1. [Basic usage](#basic-usage)
+2. [Using groups](#using-groups)
+   1. [Defining a group](#defining-a-group)
+   2. [Supplying commands](#supplying-commands)
+   3. [Setting a default sub-command for a group](#setting-a-default-sub-command-for-a-group)
+3. [Types](#types)
+   1. [Collections](#collections)
+   2. [Ranges](#ranges)
+   3. [Choices](#choices)
+   4. [Paths and files](#paths-and-files)
+
+The `cli` module we provide is a wrapper around useful [click](https://click.palletsprojects.com/en/stable/) and [rich-click](https://github.com/ewels/rich-click) functions.
+
+Because we use a restricted set of those function, this module does not offer everything `click` and `rich_click` do. But since our closures do not modify any of the classes, everything is compatible with `rich_click` decorators.
+
+The code samples all assume previous declarations as well as:
+
+```py
+import logging
+from nob import cli
+```
+
+> [!IMPORTANT]
+> Decorators order matters.
+
+## Basic usage
+
+Define a command and some option with:
+
+```py
+@cli.opt("--name", type=str)
+@cli.cmd()
+def hello(lg: logging.Logger, name: str | None = None):
+    lg.info("Hello %s", name or "")
+
+
+if __name__ == "__main__":
+    hello()
+```
+
+The `cli.cmd` decorator will supply:
+
+- `cfg`: The Config object `nob.cli.config.Config`
+- `ctx`: The Click context object `rich_click.Context`
+- `lg`: A logger with the name of the command `logging.Logger`
+
+if any of those is defined or if your command definition accepts `**kwargs`.
+
+Running
+
+```sh
+uv run <file.py> --name Eric
+```
+
+will log "Hello Eric" with severity `logging.INFO`.
+
+You can always use `cli.arg("name")` instead of `@cli.opt("--name")` to define a positional argument.
+
+## Using groups
+
+We will assume your file ends with:
+
+```py
+if __name__ == "__main__":
+    main()
+```
+
+### Defining a group
+
+This is useful for CLIs like `uv run <file.py> <command>`. Simply define a main group with:
+
+```py
+@cli.grp()
+def main(): ...
+```
+
+### Supplying commands
+
+A group is nothing without commands. You can create as many commands as you like. Use the `cli.cmd` decorator while supplying the group:
+
+```py
+@cli.cmd(main)
+def hello(lg: logging.Logger):
+    lg.info("hello")
+```
+
+The `cli.cmd` decorator supplies the same additional arguments as in [Basic usage](#basic-usage).
+
+Alongside with our `hello` command, we can also define:
+
+```py
+@cli.opt("-l", "--log", is_flag=True, help="Prints log messages.")
+@cli.cmd(main)
+def test(lg: logging.Logger, log: bool = False):
+    if log:
+        lg.debug("Debug")
+```
+
+Calling `test -l` won't print anything unless you supply `--verbose` or `-v` to the main group.
+
+For example:
+
+```sh
+uv run <file.py> hello
+```
+
+will log "Hello" with severity `logging.INFO`, and
+
+```sh
+uv run <file.py> -v test -l
+```
+
+will log "Debug" with severity `logging.INFO`.
+
+### Setting a default sub-command for a group
+
+You might not want to always type the default command for your CLI. We provide a way of supplying a default sub-command as well a feeding the arguments.
+
+Suppose we now define:
+
+```py
+@cli.opt("--name", type=str)
+@cli.cmd(main)
+def hello(lg: logging.Logger, name: str | None = None):
+    lg.info("Hello %s", name or "")
+```
+
+we could define our main group as follow
+
+```py
+@cli.grp(default=lambda: hello, name="Eric")
+def main(): ...
+```
+
+So that `uv run <file.py>` calls `hello --name Eric` instead of printing help.
+
+> [!Note]
+> `uv run <file.py> --name Eric` won't work and will fail with `No such command '--name'.`.
+
+## Types
+
+Both `cli.opt` and `cli.arg` support `type=` assignment to hint the type to Click. We forward some non-basic types from `rich_click` to `nob.cli.types`.
+
+In addition to basic python types, Click provides:
+
+### Collections
+
+You may provide an option multiple times:
+
+```py
+@cli.opt("-n", "--name", type=str, multiple=True)
+@cli.cmd()
+def hello(name: tuple[str]):
+    print("Hello", ", ".join(name))
+```
+
+### Ranges
+
+You may check for ranges directly in the CLI. For example:
+
+```py
+@cli.opt("-a", "--age", type=cli.types.IntRange(1, 99))
+@cli.cmd()
+def hello(age: int):
+    print(age)
+```
+
+You can also use `FloatRange` a similar way.
+
+### Choices
+
+```py
+from nob.utils.auto_numbered_enum import AutoNumberedEnum
+
+
+class HashType(AutoNumberedEnum):
+    MD5 = ()
+    SHA1 = ()
+
+
+@cli.opt("--hash-type",
+         type=cli.types.Choice(HashType, case_sensitive=False))
+@cli.cmd()
+def digest(hash_type: HashType):
+    print(hash_type)
+```
+
+You may provide an `Iterable` instead of an `Enum`.
+
+### Paths and files
+
+```py
+@cli.opt("--file", required=True,
+         type=cli.types.Path(exists=True, dir_okay=False))
+@cli.cmd()
+def read(file: str):
+    with open(file) as f:
+        print(f.read())
+```
+
+The type `cli.types.File` returns the opened file instead of the path as a `str`.
