@@ -7,4 +7,5 @@ Welcome to the wiki!
 
 Pages:
 
-- [[CLI|CLI]]
+- [[Click-powered CLI|CLI]]
+- [[Rich progress|Progress]]
