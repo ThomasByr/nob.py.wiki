@@ -4,3 +4,7 @@
 > ... and additional goodies.
 
 Welcome to the wiki!
+
+Pages:
+
+- [[CLI|CLI]]
