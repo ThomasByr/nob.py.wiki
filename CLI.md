@@ -29,13 +29,13 @@ from nob import cli
 
 ## Basic usage
 
-Define a command and some option with:
+Define a command and some option (default [type](#types) is `str`) with:
 
 ```py
-@cli.opt("--name", type=str)
+@cli.opt("--name", required=True, help="Greet someone.")
 @cli.cmd()
-def hello(lg: logging.Logger, name: str | None = None):
-    lg.info("Hello %s", name or "")
+def hello(lg: logging.Logger, name: str):
+    lg.info("Hello %s", name)
 
 
 if __name__ == "__main__":
@@ -186,7 +186,7 @@ You may provide an option multiple times:
 ```py
 @cli.opt("-n", "--name", type=str, multiple=True)
 @cli.cmd()
-def hello(name: tuple[str]):
+def hello(name: tuple[str, ...]):
     print("Hello", ", ".join(name))
 ```
 
