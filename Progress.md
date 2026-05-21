@@ -3,7 +3,7 @@
 1. [Simply track progress](#simply-track-progress)
 2. [Create a progress bar](#create-a-progress-bar)
 
-The code samples all assume previous declarations as well as:
+Progress bars are derived from rich progress bars. The code samples all assume previous declarations as well as:
 
 ```py
 from time import sleep
