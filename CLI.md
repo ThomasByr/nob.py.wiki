@@ -24,16 +24,13 @@ import logging
 from nob import cli
 ```
 
-> [!IMPORTANT]
-> Decorators order matters.
-
 ## Basic usage
 
 Define a command and some option (default [type](#types) is `str`) with:
 
 ```py
-@cli.opt("--name", required=True, help="Greet someone.")
 @cli.cmd()
+@cli.opt("--name", required=True, help="Greet someone.")
 def hello(lg: logging.Logger, name: str):
     lg.info("Hello %s", name)
 
@@ -53,10 +50,10 @@ if any of those is defined or if your command definition accepts `**kwargs`.
 Running
 
 ```sh
-uv run <file.py> --name Eric
+uv run <file.py> --name "Eric Norbert"
 ```
 
-will log "Hello Eric" with severity `logging.INFO`.
+will log "Hello Eric Norbert" with severity `logging.INFO`.
 
 You can always use `cli.arg("name")` instead of `@cli.opt("--name")` to define a positional argument.
 
