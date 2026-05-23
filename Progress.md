@@ -2,8 +2,11 @@
 
 1. [Simply track progress](#simply-track-progress)
 2. [Create a progress bar](#create-a-progress-bar)
+3. [Customization](#customization)
 
-Progress bars are derived from rich progress bars. The code samples all assume previous declarations as well as:
+Progress bars are derived from [rich progress bars](https://rich.readthedocs.io/en/stable/progress.html). These custom progress bars are derived from pytorch-lightning's default [rich progress bars](https://lightning.ai/docs/pytorch/stable/common/progress_bar.html#richprogressbar) with some tweaks. Colors, layout and columns are fixes. See [Customization](#customization) for more details.
+
+The code samples all assume previous declarations as well as:
 
 ```py
 from time import sleep
@@ -19,6 +22,8 @@ for _ in track(range(100)):
     sleep(0.01)
 ```
 
+The number of total items will be automatically detected (if the iterator has a `__len__` method). Otherwise, you can specify it with the `total` argument. Pass `None` for generators, `-1` uses the automatic detection.
+
 ## Create a progress bar
 
 Get more control - don't only track iterators. Do not forget to create the task, enter the progress scope and to advance it.
@@ -31,3 +36,27 @@ with bar:
         sleep(0.01)
         bar.advance(task)
 ```
+
+The number of total items is not automatically detected here, since we don't interact with the iterator. Each bar you create has a `known_total` attribute that is `True` by default, and is used to determine whether the total number of items will be known when the progress bar starts. Each task is created with `total=100` by default, so you should almost always specify it yourself.
+
+You can create as many bars as you want, and as many tasks per bar as you like. Each task within the same bar will auto-align their descriptions unless the bar context is exited and re-entered.
+
+## Customization
+
+The progress bars have a very restricted set of customization options. The layout is fixed to:
+
+```py
+{task.description} {progress.bar} {task.completed}/{task.total} {task.elapsed} • {task.remaining} {task.speed:.2f}it/s
+```
+
+meaning the examples above will render as:
+
+```txt
+Working... ━━━━━━━━━━━━━━━━━━━━ 100/100 0:00:01 • 0:00:00 95.49it/s
+```
+
+with colors and styles that match the rest of the library. The only customization options are:
+
+- `show_percentage`: Whether to show the percentage of completion instead of the "completed/total" format. Particularly useful for tasks with a large total number of iterations.
+- `hide_time`: If you don't want to show the elapsed and remaining time, set this to `True`. The remaining time is hidden if the total number of iterations is unknown.
+- `hide_processing_speed`: Hides the processing speed if set to `True`.
