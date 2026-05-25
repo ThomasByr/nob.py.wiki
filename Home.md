@@ -9,5 +9,5 @@ Pages:
 
 - [[Click-powered CLI|00_CLI]]
 - [[Rich logging|01_Logging]]
-- [[Time utilities|04_Time]]
+- [[Time utilities|03_Time]]
 - [[Human measures and scales|04_Human]]
