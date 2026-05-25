@@ -7,6 +7,8 @@
 > This page will not teach you what named semaphores are. <br>
 > In the vast majority of cases, you should use `multiprocessing` or `threading` inter-process communication instead.
 
+You need to install nob.py with ipc extra: `nob.py[ipc]`.
+
 ## Creation
 
 ```py
