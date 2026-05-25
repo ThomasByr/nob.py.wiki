@@ -12,3 +12,7 @@ Pages:
 - [[Rich progress|02_Progress]]
 - [[Time utilities|03_Time]]
 - [[Human measures and scales|04_Human]]
+
+Where POSIX is supported:
+
+- [[Named Semaphores python bridge|99_Posix_ipc]]
