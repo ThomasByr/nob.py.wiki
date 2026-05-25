@@ -7,5 +7,7 @@ Welcome to the wiki!
 
 Pages:
 
-- [[Click-powered CLI|CLI]]
-- [[Rich progress|Progress]]
+- [[Click-powered CLI|00_CLI]]
+- [[Rich logging|01_Logging]]
+- [[Time utilities|04_Time]]
+- [[Human measures and scales|04_Human]]
