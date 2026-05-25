@@ -4,7 +4,7 @@
 2. [Create a progress bar](#create-a-progress-bar)
 3. [Customization](#customization)
 
-Progress bars are derived from [rich progress bars](https://rich.readthedocs.io/en/stable/progress.html). These custom progress bars are derived from pytorch-lightning's default [rich progress bars](https://lightning.ai/docs/pytorch/stable/common/progress_bar.html#richprogressbar) with some tweaks. Colors, layout and columns are fixes. See [Customization](#customization) for more details.
+Progress bars are derived from [rich progress bars](https://rich.readthedocs.io/en/stable/progress.html). These custom progress bars are derived from pytorch-lightning's default [rich progress bars](https://lightning.ai/docs/pytorch/stable/common/progress_bar.html#richprogressbar) with some tweaks. Colors, layout and columns are fixed. See [Customization](#customization) for more details.
 
 The code samples all assume previous declarations as well as:
 
@@ -22,19 +22,24 @@ for _ in progress.track(range(100)):
     sleep(0.01)
 ```
 
-The number of total items will be automatically detected (if the iterator has a `__len__` method). Otherwise, you can specify it with the `total` argument. Pass `None` for generators, `-1` uses the automatic detection.
+The number of total items will be automatically detected (if the iterator has a `__len__` method). Otherwise, you can specify it with the `total` argument. Pass `None` for iterators with no length and `-1` to use the automatic detection (which is the default).
 
 ## Create a progress bar
 
-Get more control - don't only track iterators. Do not forget to create the task, enter the progress scope and to advance it.
+Get more control - don't only track iterators. Do not forget to:
+
+1. create a bar,
+2. create a task,
+3. enter the bar scope,
+4. and to advance your task(s).
 
 ```py
-bar = progress.progress()
-task = bar.add_task("Working...", total=100)
-with bar:
+bar = progress.progress()                     # 1
+task = bar.add_task("Working...", total=100)  # 2
+with bar:                                     # 3
     for _ in range(100):
         sleep(0.01)
-        bar.advance(task)
+        bar.advance(task)                     # 4
 ```
 
 The number of total items is not automatically detected here, since we don't interact with the iterator. Each bar you create has a `known_total` attribute that is `True` by default, and is used to determine whether the total number of items will be known when the progress bar starts. Each task is created with `total=100` by default, so you should almost always specify it yourself.
