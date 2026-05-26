@@ -10,8 +10,9 @@ Pages:
 - [[Click-powered CLI|00_CLI]]
 - [[Rich logging|01_Logging]]
 - [[Rich progress|02_Progress]]
-- [[Time utilities|03_Time]]
-- [[Human measures and scales|04_Human]]
+- [[Rich status|03_Status]]
+- [[Time utilities|04_Time]]
+- [[Human measures and scales|05_Human]]
 
 Where POSIX is supported:
 
