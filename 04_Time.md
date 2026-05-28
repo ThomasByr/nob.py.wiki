@@ -95,7 +95,7 @@ Both mode of operation should be equivalent.
 However, not supplying an iterator to `time.tick` can be harmful since we have to rely on `sys._getframe(1)` to create new instances of the internal `time.TickRateCounter`, because we don't wan't multiple independent loops affecting each other's throughput. There are some edge cases which can cause this to break.
 
 > [!Tip]
-> Pass your own `time.TickRateCounter` instances (if you know when to create new ones) using the `safe_counter` parameter to `time.tick` to avoid the potential issues.
+> Pass your own `time.TickRateCounter` instances (if you know when to create new ones) using the `safe_counter` parameter to `time.tick` to avoid the potential issues. Call `.reset()` to clear all registered frames.
 
 ## Chaining (just an example)
 
