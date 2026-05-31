@@ -57,7 +57,7 @@ The progress bars have a very restricted set of customization options. The layou
 meaning the examples above will render as:
 
 ```txt
-Working... ━━━━━━━━━━━━━━━━━━━━ 100/100 0:00:01 • 0:00:00 95.49it/s
+Working... ━━━━━━━━━━━━━━━━━━━━ 100/100 0:00:01 • 0:00:00 95.49/s
 ```
 
 with colors and styles that match the rest of the library. The only customization options are:
@@ -65,3 +65,5 @@ with colors and styles that match the rest of the library. The only customizatio
 - `show_percentage`: Whether to show the percentage of completion instead of the "completed/total" format. Particularly useful for tasks with a large total number of iterations.
 - `hide_time`: If you don't want to show the elapsed and remaining time, set this to `True`. The remaining time is hidden if the total number of iterations is unknown.
 - `hide_processing_speed`: Hides the processing speed if set to `True`.
+- `human_format`: If `True`, the "completed/total" and throughput will be shown in a human-readable format (e.g., "1.5k/10k" instead of "1500/10000" and "1.5k/s" instead of "1500/s"). This is `True` by default.
+- `unit`: A string so that "completed/total" and throughput will show the unit (e.g., "1.5kB/10kB" instead of "1.5k/10k" and "1.5kB/s" instead of "1.5k/s" for `unit="B"`). This is an empty string by default.
