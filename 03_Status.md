@@ -16,6 +16,8 @@ import nob.status
 
 ## Use the global status
 
+The global status is not thread-safe.
+
 ### Create a new status
 
 Use `new()` to create a new status and set it as the global status.
