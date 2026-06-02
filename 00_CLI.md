@@ -20,7 +20,6 @@ Because we use a restricted set of those function, this module does not offer ev
 The code samples all assume previous declarations as well as:
 
 ```py
-import logging
 from nob import cli
 ```
 
@@ -31,7 +30,7 @@ Define a command and some option (default [type](#types) is `str`) with:
 ```py
 @cli.cmd()
 @cli.opt("--name", required=True, help="Greet someone.")
-def hello(lg: logging.Logger, name: str):
+def hello(lg: cli.Logger, name: str):
     lg.info("Hello %s", name)
 
 
@@ -41,11 +40,11 @@ if __name__ == "__main__":
 
 The `cli.cmd` decorator will supply:
 
-- `cfg`: The Config object `nob.cli.config.Config`
-- `ctx`: The Click context object `rich_click.Context`
-- `lg`: A logger with the name of the command `logging.Logger`
+- `cfg`: The Config object `nob.cli.Config`
+- `ctx`: The Click context object `nob.cli.Context` (alias for `rich_click.Context`)
+- `lg`: A logger with the name of the command `nob.cli.Logger` (alias for `logging.Logger`)
 
-if any of those is defined or if your command definition accepts `**kwargs`.
+if any of those is expected or if your command definition accepts `**kwargs`.
 
 Running
 
@@ -81,7 +80,7 @@ A group is nothing without commands. You can create as many commands as you like
 
 ```py
 @cli.cmd(main)
-def hello(lg: logging.Logger):
+def hello(lg: cli.Logger):
     lg.info("hello")
 ```
 
@@ -92,7 +91,7 @@ Alongside with our `hello` command, we can also define:
 ```py
 @cli.opt("-l", "--log", is_flag=True, help="Prints log messages.")
 @cli.cmd(main)
-def test(lg: logging.Logger, log: bool = False):
+def test(lg: cli.Logger, log: bool = False):
     if log:
         lg.debug("Debug")
 ```
@@ -137,7 +136,7 @@ Suppose we now define:
 ```py
 @cli.opt("--name", type=str)
 @cli.cmd(main)
-def hello(lg: logging.Logger, name: str | None = None):
+def hello(lg: cli.Logger, name: str | None = None):
     lg.info("Hello %s", name or "")
 ```
 
