@@ -54,7 +54,7 @@ uv run <file.py> --name "Eric Norbert"
 
 will log "Hello Eric Norbert" with severity `logging.INFO`.
 
-You can always use `cli.arg("name")` instead of `@cli.opt("--name")` to define a positional argument.
+You can always use `@cli.arg("name")` instead of `@cli.opt("--name")` to define a positional argument.
 
 ## Using groups
 
@@ -110,7 +110,7 @@ will log "Hello" with severity `logging.INFO`, and
 uv run <file.py> -v test -l
 ```
 
-will log "Debug" with severity `logging.INFO`.
+will log "Debug" with severity `logging.DEBUG`.
 
 ### Command aliases
 
