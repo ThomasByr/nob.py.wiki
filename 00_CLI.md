@@ -186,6 +186,17 @@ def hello(name: tuple[str, ...]):
     print("Hello", ", ".join(name))
 ```
 
+Or you can specifically request a comma-separated list:
+
+```py
+@cli.opt("-n", "--name", type=cli.types.ListOf(str))
+@cli.cmd()
+def hello(name: list[str]):
+    print("Hello", ", ".join(name))
+```
+
+Key difference is that with `multiple=True`, you need to provide the option multiple times (i.e. `-n Eric -n Norbert`), while with `ListOf`, you can provide a single option with a comma-separated list (i.e. `-n Eric,Norbert`).
+
 ### Ranges
 
 You may check for ranges directly in the CLI. For example:
