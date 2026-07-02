@@ -64,7 +64,7 @@ The `time.tick` function allows you to force the throughput of a loop. It will a
 
 ### With an iterator
 
-You can wrap your iterator with `time.about`.
+You can wrap your iterator with `time.tick`.
 
 ```py
 from nob import time
