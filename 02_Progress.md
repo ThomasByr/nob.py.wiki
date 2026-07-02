@@ -51,7 +51,7 @@ You can create as many bars as you want, and as many tasks per bar as you like. 
 The progress bars have a very restricted set of customization options. The layout is fixed to:
 
 ```py
-{task.description} {progress.bar} {task.completed}/{task.total} {task.elapsed} • {task.remaining} {task.speed:.2f}it/s
+{task.description} {progress.bar} {task.completed}/{task.total} {task.elapsed} • {task.remaining} {task.speed}{task.unit}/s
 ```
 
 meaning the examples above will render as:
