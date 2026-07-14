@@ -186,7 +186,7 @@ def hello(name: tuple[str, ...]):
     print("Hello", ", ".join(name))
 ```
 
-Or you can specifically request a comma-separated list:
+Or you can specifically request a comma-separated list, with optional min/max or exact length and validation of the items:
 
 ```py
 @cli.opt("-n", "--name", type=cli.types.ListOf(str))
@@ -196,6 +196,8 @@ def hello(name: list[str]):
 ```
 
 Key difference is that with `multiple=True`, you need to provide the option multiple times (i.e. `-n Eric -n Norbert`), while with `ListOf`, you can provide a single option with a comma-separated list (i.e. `-n Eric,Norbert`).
+
+Also notice that `multiple=True` will always return a `tuple` (that is immutable), while `ListOf` will always return a `list`.
 
 ### Ranges
 
