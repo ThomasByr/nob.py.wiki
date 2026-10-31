@@ -3,8 +3,9 @@
 1. [Simply track progress](#simply-track-progress)
 2. [Create a progress bar](#create-a-progress-bar)
 3. [Customization](#customization)
+4. [Extra columns](#extra-columns)
 
-Progress bars are derived from [rich progress bars](https://rich.readthedocs.io/en/stable/progress.html). These custom progress bars are derived from pytorch-lightning's default [rich progress bars](https://lightning.ai/docs/pytorch/stable/common/progress_bar.html#richprogressbar) with some tweaks. Colors, layout and columns are fixed. See [Customization](#customization) for more details.
+Progress bars are derived from [rich progress bars](https://rich.readthedocs.io/en/stable/progress.html). These custom progress bars are derived from pytorch-lightning's default [rich progress bars](https://lightning.ai/docs/pytorch/stable/common/progress_bar.html#richprogressbar) with some tweaks. Colors and layout ~~and columns~~ are fixed. See [Customization](#customization) for more details.
 
 The code samples all assume previous declarations as well as:
 
@@ -51,7 +52,7 @@ You can create as many bars as you want, and as many tasks per bar as you like. 
 The progress bars have a very restricted set of customization options. The layout is fixed to:
 
 ```py
-{task.description} {progress.bar} {task.completed}/{task.total} {task.elapsed} • {task.remaining} {task.speed}{task.unit}/s
+{task.description} {progress.bar} {task.completed}/{task.total} {task.elapsed} • {task.remaining} {task.throughput}
 ```
 
 meaning the examples above will render as:
@@ -67,3 +68,20 @@ with colors and styles that match the rest of the library. The only customizatio
 - `hide_processing_speed`: Hides the processing speed if set to `True`.
 - `human_format`: If `True`, the "completed/total" and throughput will be shown in a human-readable format (e.g., "1.5k/10k" instead of "1500/10000" and "1.5k/s" instead of "1500/s"). This is `True` by default.
 - `unit`: A string so that "completed/total" and throughput will show the unit (e.g., "1.5kB/10kB" instead of "1.5k/10k" and "1.5kB/s" instead of "1.5k/s" for `unit="B"`). This is an empty string by default.
+
+For long running tasks with low throughput, you may customize the `speed_estimate_period` (`float`, default `30.0`) to change the time window used to estimate the processing speed in seconds. If advance events are slower that this time window, the bar will show a worse ETA and won't show throughput.
+
+## Extra columns
+
+Use the `extra_columns` argument to add extra columns to the progress bar.
+
+The following code example shows an additional "loss" field being updated each time the bar advances:
+
+```py
+bar = progress.progress(extra_columns=(progress.MetricsColumn(),))
+task = bar.add_task("Training", total=100, loss=1.0)
+with bar:
+    for i in range(100):
+        time.sleep(0.1)
+        bar.update(task, advance=1, loss=1.0 - i * 0.01)
+```
